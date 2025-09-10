@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Flujo: Validación y Carga de Datos</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        .description {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #4CAF50;
+        }
+        .diagram {
+            overflow: auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .note {
+            font-style: italic;
+            color: #666;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .section-title {
+            background-color: #2c3e50;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diagrama de Flujo: Proceso de Validación y Carga de Datos</h1>
+        
+        <div class="description">
+            <p>Este diagrama representa el proceso completo de validación y carga de datos desde un archivo de Excel, incluyendo la comparación de cédulas y la gestión posterior de los datos cargados.</p>
+        </div>
+        
+        <div class="diagram">
+            <div class="mermaid">
+                flowchart TD
+                    %% 1. Inicio y Carga
+                    A[Inicio] --> B(Obtener archivo de Excel)
+                    B --> C[Cargar archivo a la IU del Sistema]
+                    C --> D{El sistema carga la data}
+                    
+                    %% 2. Proceso de Validación
+                    D --> E[Comparar cédulas del Excel vs. Sistema]
+                    E --> F[Generar archivo de Excel de comparación]
+                    F --> F1[Hoja 1: Cédulas en Excel y Sistema]
+                    F --> F2[Hoja 2: Cédulas en Excel que no están en Sistema]
+                    F --> F3[Hoja 3: Cédulas en Sistema que no están en Excel]
+                    F1 & F2 & F3 --> G[Mostrar reporte al usuario]
+                    G --> H{El usuario evalúa el reporte}
+                    H -->|¿Datos correctos?| I[Ofrecer opción de 'Aceptar y Cargar']
+                    H -->|¿Datos incorrectos?| C1[Corregir archivo] --> C
+                    
+                    %% 3. Carga y Gestión Final
+                    I --> J[Aceptar y Cargar]
+                    J --> K[Vista: Cargar datos]
+                    K --> L[Vista: Listado de datos cargados]
+                    L --> M(Filtrar por diferentes categorías)
+                    L --> N(Ver historial)
+                    M --> O[Fin del proceso]
+                    N --> O
+            </div>
+        </div>
+        
+        <p class="note">Haga clic derecho sobre el diagrama y seleccione "Guardar imagen como..." para descargarlo.</p>
+        
+        <div class="section-title">Leyenda del Proceso</div>
+        <ul>
+            <li><strong>Inicio y Carga:</strong> Obtención y carga inicial del archivo Excel en el sistema.</li>
+            <li><strong>Proceso de Validación:</strong> Comparación de cédulas y generación de reportes para su revisión.</li>
+            <li><strong>Carga y Gestión Final:</strong> Confirmación de carga y visualización de los datos en el sistema.</li>
+        </ul>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            },
+            securityLevel: 'loose'
+        });
+    </script>
+</body>
+</html>
